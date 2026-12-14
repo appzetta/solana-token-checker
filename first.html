@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>First call</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>First API call</h1><span>Token info for JUP from CoinGecko onchain data. Keyless public endpoint.</span></header><main>
+<div class="card"><h2>Request</h2><pre id="req"></pre></div><br>
+<div class="card"><h2>Response <span class="muted">(long description and image fields shortened for display)</span> <span id="st" class="muted"></span></h2><pre id="res">loading...</pre></div></main>
+<footer>Data: CoinGecko onchain DEX data via the public GeckoTerminal API.</footer>
+<script>
+const p='/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/info';
+document.getElementById('req').textContent='GET https://api.geckoterminal.com/api/v2'+p;
+fetch('/api/gt?path='+encodeURIComponent(p)).then(async r=>{document.getElementById('st').textContent='HTTP '+r.headers.get('x-upstream-status')+', '+new Date().toISOString().slice(0,19).replace('T',' ')+' GMT';
+const j=await r.json();const a=j.data.attributes;a.description=(a.description||'').slice(0,90)+'...';delete a.image;document.getElementById('res').textContent=JSON.stringify(j,null,2);});
+</script></body></html>

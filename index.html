@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Solana Token Checker</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>Solana Token Checker</h1><span>Long Tail hackathon build, Analytics track. Read-only. No wallet, no key.</span></header>
+<main>
+<div class="row"><input id="mint" placeholder="Paste a Solana token mint" value="JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN">
+<button class="go" id="go">Check token</button><button id="jup">JUP</button><button id="bonk">BONK</button>
+<label class="muted"><input type="checkbox" id="showapi" style="flex:none;width:auto"> Show the API</label></div>
+<div id="status" class="muted"></div>
+<div class="grid">
+<div class="card"><h2>Token (CoinGecko onchain)</h2><div class="kv" id="tok"></div><div class="api" id="api_tok"></div></div>
+<div class="card"><h2>Security and holders (CoinGecko onchain)</h2><div class="kv" id="sec"></div><div class="api" id="api_sec"></div></div>
+<div class="card" style="grid-column:1/3"><h2>Top DEX pools by liquidity (CoinGecko onchain)</h2><table id="pools"></table><div class="api" id="api_pools"></div></div>
+<div class="card" style="grid-column:1/3"><h2>Solana mainnet check (public RPC, read-only)</h2><div class="kv" id="sol"></div><div class="api" id="api_sol"></div></div>
+</div></main>
+<footer>Data: CoinGecko onchain DEX data via the public GeckoTerminal API, and Solana mainnet RPC. Not financial advice.</footer>
+<script src="app.js"></script></body></html>
