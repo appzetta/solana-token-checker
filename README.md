@@ -29,3 +29,5 @@ Read-only JSON-RPC to https://api.mainnet-beta.solana.com, proxied by server.py 
 ## Notes
 - Responses are cached for 60 s in server.py to respect public rate limits.
 - Data is attributed on the page. Nothing here is financial advice.
+
+Credit free png images: https://pngpond.com
